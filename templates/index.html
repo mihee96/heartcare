@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f8b">
+  <title>{{ meta.title }} | {{ meta.hospital }} {{ meta.department }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <button class="icon-btn" id="btn-home" type="button" aria-label="처음으로">🏠</button>
+      <div class="title-wrap">
+        <h1>{{ meta.title }}</h1>
+        <p class="subtitle">{{ meta.hospital }} {{ meta.department }}</p>
+      </div>
+      <button class="icon-btn" id="btn-font" type="button" aria-label="글자 크기 크게/작게">가<span class="plus">+</span></button>
+    </header>
+
+    <a class="emergency-bar" href="tel:{{ meta.emergency_phone }}">
+      🚨 응급 상황이면 바로 <strong>{{ meta.emergency_phone }}</strong> 전화
+    </a>
+
+    <section class="progress" aria-label="필수 교육 확인 현황">
+      <div class="progress-label">
+        <span>필수 교육 확인</span>
+        <span id="progress-text">0 / 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <main class="chat" id="chat" aria-live="polite"></main>
+
+    <form class="composer" id="chat-form" autocomplete="off">
+      <button type="button" class="menu-btn" id="btn-menu">☰ 메뉴</button>
+      <input id="chat-input" type="text" placeholder="궁금한 단어 입력 (예: 샤워)" aria-label="궁금한 내용 입력">
+      <button type="submit" class="send-btn" aria-label="보내기">➤</button>
+    </form>
+  </div>
+
+  <script id="content-data" type="application/json">{{ content|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
